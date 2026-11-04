@@ -4,8 +4,8 @@ Initial routing policy, 2026-11-04. These are Codex model IDs and reasoning sett
 
 | Stage | Personal Codex agent | Initial model / effort | Why this level |
 | --- | --- | --- | --- |
-| Requirements understanding | `gaba_requirements` | `gpt-6.1-sol` / `high` | Multi-source interpretation and ambiguity resolution need strong reasoning; Sol approaches Astra on published complex work at lower cost. |
-| Functional design | `gaba_design` | `gpt-6.1-sol` / `xhigh` | Tradeoffs, interfaces, and test seams need deeper reasoning. No public benchmark directly tests GABA design decisions; this is an initial hypothesis. |
+| Understanding and requirements/function definition | `gaba_requirements` | `gpt-6.1-sol` / `high` | Multi-source interpretation and ambiguity resolution need strong reasoning; Sol approaches Astra on published complex work at lower cost. |
+| Technical design | `gaba_design` | `gpt-6.1-sol` / `xhigh` | Tradeoffs, interfaces, and test seams need deeper reasoning. No public benchmark directly tests GABA design decisions; this is an initial hypothesis. |
 | Implementation, including fixes and refactoring | `gaba_implementation` | `gpt-6-astra` / `medium` | User-fixed requirement. Do not silently substitute another model or effort. |
 | Verification and final verdict | `gaba_verification` | `gpt-6-astra` / `high` | Original evidence, cross-layer correlation, and claims about real computer use warrant an independent, deeper pass. |
 

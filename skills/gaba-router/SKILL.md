@@ -1,35 +1,47 @@
 ---
 name: gaba-router
-description: Route GABA product or research work from its current state through requirements, design, implementation, and verification. Use when the user asks for the GABA workflow, wants to resume an existing ticket, or asks which skill and Codex model should handle the next step.
+description: Select and execute the next GABA workflow stage, resume an existing ticket, or recommend a skill and Codex model. Supports product work, independent research, and maintenance of this personal workflow harness.
 ---
 
 # GABA router
 
-This is a Codex skill, not a separate app. It selects the next bounded task from the evidence already present. The user's current instruction takes precedence over this routing guide.
+Determine the current state from evidence, select one bounded next outcome, and read the matching skill below. User instructions and accepted work govern the route.
 
-## Establish the entry point
+## Entry and resume contract
 
-1. Read the repository's `CLAUDE.md` and `CONTEXT-MAP.md`. Select the product or research track and read that track's `CONTEXT.md`; read relevant ADRs for product work. For Ceragem implementation, start with the current issue and `docs/poc/ceragem/implementation-handoff.md`.
-2. Inspect the current request, issue/spec/tickets, code, tests, and Git status. Identify the last completed stage, the current stage, the next observable outcome, and any uncommitted user work. Treat unrun tests as unrun.
-3. Resume at the current stage. A completed specification or design is an input to implementation, not a prompt to regenerate it. Reopen an earlier stage only when a changed requirement, conflicting evidence, or a concrete gap requires it.
-4. State the selected track, stage, source of truth, next action, model, and completion evidence briefly before substantial work.
+Inspect the current request, repository identity, applicable instructions, Git status, existing issue/spec, code, and test evidence. Preserve user changes and staging. Distinguish product, research, and harness maintenance:
 
-## Route the task
+- In the GABA product checkout, read `CLAUDE.md`, `CONTEXT-MAP.md`, the selected track's `CONTEXT.md`, and relevant ADRs. For Ceragem work, consult the current issue and `docs/poc/ceragem/implementation-handoff.md`. Read package instructions for affected packages.
+- For research, use the research context and question; product requirements are needed only for an explicit adoption decision.
+- In the personal `gaba-skills` repo, use its README, skills, agents, installer, and current diff. Missing product-only context files are expected here. Other repositories use their own existing instructions.
 
-| Stage | Next action and existing skill |
-| --- | --- |
-| Requirements understanding | Resolve the user's problem and ambiguities against current sources. Use `grill-with-docs` for a requested interview; use `to-spec` when a new or changed decision is ready to publish. |
-| Functional design | Check the domain terms, interface and test seam, then use `codebase-design`, `to-spec`, and `to-tickets` as needed. Existing approved design and tickets remain the starting point. |
-| Implementation | Work the current unblocked ticket with `implement` and `tdd` at the agreed public seam. For a bug, diagnose and reproduce with `diagnosing-bugs` first. Implementation is always assigned to GPT-6 Astra at medium effort. |
-| Verification | Run the checks that establish the actual claim, inspect fresh full output, and record original evidence and replay conditions. Read [verification.md](references/verification.md) for the selected track. Use `code-review` for standards and specification review. |
-| Existing-code improvement | Understand the execution path and baseline behavior first; use `improve-codebase-architecture` and `codebase-design` to choose a focused change, then implement and verify preserved behavior. |
+Resume from the last evidenced state: accepted specs remain inputs, an existing failing test remains the starting point, and partially written code remains incomplete until verified. Reopen an earlier decision only for a specific gap, changed requirement, or conflicting evidence. If a source cannot be accessed, label the uncertainty and continue work that does not depend on it.
 
-Several installed Matt Pocock skills are explicit-invocation skills. If Codex cannot invoke one from this router, follow the stage outcome here and give the user its exact skill name for an optional deeper pass; do not claim that the original skill ran. Do not copy its full instructions into this router.
+Before acting, state these fields briefly: `track`, `stage`, `skill`, `source_of_truth`, `current_evidence`, `next_action`, `model/effort`, `completion_evidence`, and `blockers` (or none). For “route only” / “recommend only”, read the selected skill and return these fields without editing files, running tests, or dispatching agents. Read-only inspection is allowed.
 
-In the product track, requirements and design are grounded in the current issue, product context, and relevant ADRs. In the research track, requirements identify the scenario and factual annotations, design fixes corpus axes and the evaluation protocol, implementation builds the Layer 1 engine, and verification uses held-out event streams and labels. Keep these artifacts in their own track.
+## Select and load
 
-## Model dispatch
+Resolve sibling paths relative to this skill directory. Read the selected `SKILL.md` before executing the stage; these are bundled skills, not optional recommendations.
 
-Read [model-policy.md](references/model-policy.md) before assigning a stage. The personal Codex agents installed under `~/.codex/agents/` pin the initial stage models. When the requested task requires work by a different model and subagents are available, delegate the bounded stage to the matching agent, provide its source artifacts, and inspect the returned evidence before claiming completion. A skills file cannot switch the active chat's model. If the implementation agent is unavailable and the current model is not `gpt-6-astra` at `medium`, stop before editing implementation code and tell the user how to select that model and effort in Codex. Preserve this implementation constraint even when another model scores well on a benchmark.
+| Current need | Skill to read | Model role |
+| --- | --- | --- |
+| Current behavior, user problem, or evidence is unclear | [gaba-understand](../gaba-understand/SKILL.md) | requirements |
+| Understood problem needs functional requirements, spec, acceptance, or tickets | [gaba-requirements](../gaba-requirements/SKILL.md) | requirements |
+| Defined function needs technical interfaces, data shapes, or architecture | [gaba-design](../gaba-design/SKILL.md) | design |
+| Accepted slice, existing red test, or partial implementation | [gaba-implement](../gaba-implement/SKILL.md) | implementation |
+| Review, acceptance evidence, or completion claim | [gaba-verify](../gaba-verify/SKILL.md) | verification |
+| Failure or regression with unknown cause | [gaba-diagnose](../gaba-diagnose/SKILL.md) | requirements for diagnosis; implementation for fixes |
+| Code explanation or behavior-preserving restructuring | [gaba-refactor](../gaba-refactor/SKILL.md) | design for understanding; implementation for edits |
+| Research question, corpus, protocol, or experiment | [gaba-research](../gaba-research/SKILL.md) | requirements for question; design for protocol; implementation for code; verification for results |
 
-For research, keep the research context and evidence independent of product requirements. A research result becomes a product decision only after the product track explicitly adopts it.
+Harness changes select the same relevant stage with harness sources. For example, an installer failure starts at diagnosis and a completed router edit starts at verification. Do not demand product E2E evidence for a documentation-only harness change. Read [provenance](references/provenance.md) only when explaining origins or maintaining these workflows; vendor skill installation is not required.
+
+The normal product sequence is understanding → requirements/function definition → technical design → implementation → verification and review. Skip completed stages. Bug work follows diagnosis → regression test → fix → verification and review. Refactoring follows caller understanding → design → scoped behavior baseline → implementation → verification and review. Research remains independent.
+
+## Bounded dispatch
+
+Read [model-policy.md](references/model-policy.md) before assigning work. A skill cannot change the active chat model. Implementation, including fixes and refactoring code, remains `gpt-6-astra` / `medium` unless the user explicitly changes that requirement.
+
+When model dispatch is available and authorized, send one bounded stage to the matching configured agent. If the API cannot select a named agent, read its installed role TOML and pass its exact model, effort, and developer instructions through supported spawn arguments and task text. For APIs requiring a fresh fork with overrides, use that mode and include all necessary context explicitly. Mere TOML presence does not prove which model ran. Supply the selected skill's absolute path, repository, source artifacts, scope, current evidence, expected result, and stop boundary. A stage worker must execute that stage and return evidence; it must not invoke the router or delegate another router/stage agent. The coordinating router reviews the result and decides the next stage within the user's requested scope. Independent work may remain in the current model when no fixed implementation requirement applies; state any fallback.
+
+If Astra medium cannot be selected or verified, stop before implementation edits with a concrete handoff. For later completion claims, read original verification evidence rather than treating a worker's summary as proof. Do not dispatch in route-only mode.

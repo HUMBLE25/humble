@@ -1,41 +1,67 @@
 param(
-    [switch]$Force
+    [switch]$Force,
+    [string]$DestinationRoot
 )
 
 $ErrorActionPreference = 'Stop'
+function Get-ContentHash([string]$Path) {
+    $algorithm = [Security.Cryptography.SHA256]::Create()
+    $stream = [IO.File]::OpenRead($Path)
+    try { return [BitConverter]::ToString($algorithm.ComputeHash($stream)) }
+    finally { $stream.Dispose(); $algorithm.Dispose() }
+}
 $sourceRoot = Split-Path -Parent $PSScriptRoot
-$codexRoot = Join-Path $env:USERPROFILE '.codex'
-$skillTarget = Join-Path $codexRoot 'skills\gaba-router'
-$agentTarget = Join-Path $codexRoot 'agents'
-
-$files = @(
-    @{ Source = 'skills\gaba-router\SKILL.md'; Destination = (Join-Path $skillTarget 'SKILL.md') },
-    @{ Source = 'skills\gaba-router\references\model-policy.md'; Destination = (Join-Path $skillTarget 'references\model-policy.md') },
-    @{ Source = 'skills\gaba-router\references\verification.md'; Destination = (Join-Path $skillTarget 'references\verification.md') },
-    @{ Source = 'agents\gaba-requirements.toml'; Destination = (Join-Path $agentTarget 'gaba-requirements.toml') },
-    @{ Source = 'agents\gaba-design.toml'; Destination = (Join-Path $agentTarget 'gaba-design.toml') },
-    @{ Source = 'agents\gaba-implementation.toml'; Destination = (Join-Path $agentTarget 'gaba-implementation.toml') },
-    @{ Source = 'agents\gaba-verification.toml'; Destination = (Join-Path $agentTarget 'gaba-verification.toml') }
-)
-
-foreach ($file in $files) {
-    $source = Join-Path $sourceRoot $file.Source
-    if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
-        throw "Missing source file: $source"
+if (-not $DestinationRoot) {
+    if ($env:CODEX_HOME) { $DestinationRoot = $env:CODEX_HOME }
+    else { $DestinationRoot = Join-Path $env:USERPROFILE '.codex' }
+}
+$targetRoot = [IO.Path]::GetFullPath($DestinationRoot)
+$files = @()
+foreach ($skill in (Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'skills') -Directory -Filter 'gaba-*')) {
+    if (-not (Test-Path -LiteralPath (Join-Path $skill.FullName 'SKILL.md') -PathType Leaf)) {
+        throw "Skill entry point missing: $($skill.FullName)"
     }
-    if ((Test-Path -LiteralPath $file.Destination -PathType Leaf) -and -not $Force) {
-        $sourceHash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
-        $destinationHash = (Get-FileHash -LiteralPath $file.Destination -Algorithm SHA256).Hash
-        if ($sourceHash -ne $destinationHash) {
-            throw "Installed file differs: $($file.Destination). Review it, then rerun with -Force to replace."
+    foreach ($file in (Get-ChildItem -LiteralPath $skill.FullName -File -Recurse)) {
+        $relative = $file.FullName.Substring($sourceRoot.Length + 1)
+        $files += @{ Source = $file.FullName; Destination = (Join-Path $targetRoot $relative) }
+    }
+}
+foreach ($file in (Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'agents') -File -Filter 'gaba-*.toml')) {
+    $files += @{ Source = $file.FullName; Destination = (Join-Path $targetRoot ('agents\' + $file.Name)) }
+}
+if (-not $files.Count) { throw 'No installable files found.' }
+
+# Complete preflight before creating or replacing any destination file.
+foreach ($file in $files) {
+    if ($file.Source -eq $file.Destination) { throw 'Destination overlaps the source checkout.' }
+    $ancestor = $file.Destination
+    while ($ancestor) {
+        if (Test-Path -LiteralPath $ancestor) {
+            $item = Get-Item -LiteralPath $ancestor -Force
+            if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+                throw "Destination contains a link/reparse point: $ancestor"
+            }
+            if (($ancestor -ne $file.Destination) -and -not $item.PSIsContainer) {
+                throw "Destination parent is a file: $ancestor"
+            }
+        }
+        $ancestor = Split-Path -Parent $ancestor
+    }
+    if (Test-Path -LiteralPath $file.Destination) {
+        if (-not (Test-Path -LiteralPath $file.Destination -PathType Leaf)) {
+            throw "Destination file path is a directory: $($file.Destination)"
+        }
+        if (-not $Force) {
+            $sourceHash = Get-ContentHash $file.Source
+            $destinationHash = Get-ContentHash $file.Destination
+            if ($sourceHash -ne $destinationHash) {
+                throw "Installed file differs: $($file.Destination). Review it, then rerun with -Force to replace."
+            }
         }
     }
 }
-
 foreach ($file in $files) {
-    $source = Join-Path $sourceRoot $file.Source
-    $parent = Split-Path -Parent $file.Destination
-    New-Item -ItemType Directory -Path $parent -Force | Out-Null
-    Copy-Item -LiteralPath $source -Destination $file.Destination -Force
+    New-Item -ItemType Directory -Path (Split-Path -Parent $file.Destination) -Force | Out-Null
+    Copy-Item -LiteralPath $file.Source -Destination $file.Destination -Force
     Write-Output $file.Destination
 }
