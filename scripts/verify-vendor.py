@@ -36,9 +36,18 @@ for entry in manifest['files']:
         assert data == original.read_bytes(), f'Personal snapshot mismatch: {path}'
 actual = {p.resolve() for p in (base / 'vendor').rglob('*') if p.is_file()}
 assert expected == actual, f'Unrecorded/missing vendor files: {expected ^ actual}'
-assert list((root / 'skills').rglob('SKILL.md')) == [base / 'SKILL.md'], 'Unexpected discoverable skill'
+inventory = json.loads((base / 'references/dependencies.json').read_text(encoding='utf-8'))
+entries = inventory['entries']
+entrypaths = {root / 'skills' / e['entrypoint'] / 'SKILL.md' for e in entries}
+assert len(entrypaths) == len(entries), 'Duplicate entrypoint name'
+assert set((root / 'skills').rglob('SKILL.md')) == entrypaths | {base / 'SKILL.md'}, 'Unexpected/missing discoverable skill'
+originals = {(f['source'], f['original_path']) for f in manifest['files'] if f['original_path'].endswith('/SKILL.md')}
+assert {(e['source'], e['original_path']) for e in entries} == originals, 'Every original must have a direct entrypoint'
+for entry in entries:
+    assert (base / entry['path']).is_file(), entry
+    assert re.search(r'^name: ' + re.escape(entry['entrypoint']) + r'$', (root/'skills'/entry['entrypoint']/'SKILL.md').read_text(encoding='utf-8'), re.M)
 links = 0
-for path in [base / 'SKILL.md', *(base / 'references').glob('*.md'), root / 'README.md']:
+for path in [base / 'SKILL.md', *entrypaths, *(base / 'references').glob('*.md'), root / 'README.md']:
     for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)', path.read_text(encoding='utf-8')):
         if '://' in target or target.startswith('#'):
             continue
@@ -51,7 +60,7 @@ for path in roles:
     assert role['name'].startswith('humble_')
     if role['name'] == 'humble_implementation':
         assert (role['model'], role['model_reasoning_effort']) == ('gpt-6-astra', 'medium')
-lines = [f'PASS: {len(expected)} vendor files, {links} maintained links, 1 skill entry point, 4 role TOMLs']
+lines = [f'PASS: {len(expected)} vendor files, {links} maintained links, {len(entries) + 1} skill entry points, 4 role TOMLs']
 if args.upstream_root:
     lines.append('PASS: public bytes equal pinned git blobs; selected source inventory complete')
 if args.personal_source:

@@ -21,10 +21,10 @@ def snapshot(folder):
 
 fresh = base/'fresh'
 run(fresh)
-expected = snapshot(root/'skills/humble')
-assert snapshot(fresh/'skills/humble') == expected
+expected = snapshot(root/'skills')
+assert snapshot(fresh/'skills') == expected
 assert len(list((fresh/'agents').glob('humble-*.toml'))) == 4
-assert len(list(fresh.rglob('SKILL.md'))) == 1
+assert len(list(fresh.rglob('SKILL.md'))) == len(list((root/'skills').glob('*/SKILL.md')))
 before = snapshot(fresh)
 run(fresh)
 assert snapshot(fresh) == before
@@ -36,7 +36,7 @@ before = snapshot(late)
 run(late, success=False)
 assert snapshot(late) == before
 run(late, force=True)
-assert snapshot(late/'skills/humble') == expected
+assert snapshot(late/'skills') == expected
 file_parent = base/'file-parent'
 file_parent.mkdir();(file_parent/'skills').write_text('preserve', encoding='utf-8')
 run(file_parent, force=True, success=False)

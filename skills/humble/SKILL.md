@@ -13,6 +13,7 @@ Read [the Codex overlay](references/codex-overlay.md) before using a procedure. 
 
 | Need | Original procedure |
 | --- | --- |
+| Explicit poteto-mode or poteto workflow | [complete poteto-mode](vendor/pstack/pstack/skills/poteto-mode/ORIGINAL.md), with all applicable principles, playbooks and dependencies |
 | Understand runtime flow, ownership or placement | [pstack how](vendor/pstack/pstack/skills/how/ORIGINAL.md) |
 | Explain intent, tradeoffs or history | [pstack why](vendor/pstack/pstack/skills/why/ORIGINAL.md) |
 | Sharpen an unresolved idea with a written domain model | [grill-with-docs](vendor/matt/skills/engineering/grill-with-docs/ORIGINAL.md), which reads [grilling](vendor/matt/skills/productivity/grilling/ORIGINAL.md) and [domain-modeling](vendor/matt/skills/engineering/domain-modeling/ORIGINAL.md) |
@@ -29,4 +30,4 @@ Read [the Codex overlay](references/codex-overlay.md) before using a procedure. 
 
 For independent research, preserve the user's research question and deliverable; use how/why only when they fit, otherwise ordinary research tools. This bundle does not invent a research protocol or force research into product tickets.
 
-[pstack reference inventory](references/pstack-reference.md) retains poteto-mode and six playbooks for study and future customization. It is not an executable routing branch. [Provenance](references/provenance.md) explains source pins and byte verification.
+[The direct skill inventory](references/dependencies.json) maps every bundled original to a callable entry point. Explicitly naming a bundled skill selects that original even when it is not in the table above. [pstack inventory](references/pstack-reference.md) describes the complete executable workflow and runtime boundaries. [Provenance](references/provenance.md) explains source pins and byte verification.

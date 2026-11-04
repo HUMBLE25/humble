@@ -1,16 +1,17 @@
-# pstack reference-only material
+# pstack executable source inventory
 
-Read [poteto-mode original](../vendor/pstack/pstack/skills/poteto-mode/ORIGINAL.md) only to study the source or plan a requested customization. It is not an executable Humble procedure. Its broad autonomy, tool/model defaults, and mandatory sibling skills are not enabled by bundling it.
+The [poteto-mode original](../vendor/pstack/pstack/skills/poteto-mode/ORIGINAL.md)
+runs through `$poteto-mode` or `$humble poteto-mode` with the
+[Codex adapter](codex-overlay.md). The entire pinned pstack tree is bundled,
+including every principle, playbook, reference, agent and runtime script.
 
-Six original playbooks are retained as inspectable examples:
+[The inventory](dependencies.json) maps each leaf to its direct
+entry point and original. It includes cursor-team-kit deslop,
+control-ui and control-cli, plus orchestrate and its cursor-sdk dependency.
+Resolve names in their source namespace before cross-plugin lookup.
+`matt-tdd` and `pstack-tdd` deliberately remain distinct.
 
-- [Investigation](../vendor/pstack/pstack/skills/poteto-mode/playbooks/investigation.md)
-- [Feature](../vendor/pstack/pstack/skills/poteto-mode/playbooks/feature.md)
-- [Bug fix](../vendor/pstack/pstack/skills/poteto-mode/playbooks/bug-fix.md)
-- [Refactoring](../vendor/pstack/pstack/skills/poteto-mode/playbooks/refactoring.md)
-- [Prototype](../vendor/pstack/pstack/skills/poteto-mode/playbooks/prototype.md)
-- [Authoring a skill](../vendor/pstack/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md)
-
-All other poteto-mode playbooks and sibling skill references are upstream-only. In particular principle-* leaves, architect, swarm, arena, interrogate, unslop, technical-writing, no-comments, figure-it-out, reflect, setup-pstack and poteto-agent are not installed. Cursor built-ins and cursor-team-kit deslop/control-ui/control-cli are also absent. Follow source links at the pinned revision in the manifest when studying omitted material; never treat an omitted path as a callable local dependency.
-
-Executable how/why include their entire own reference directories. Their reference to poteto-mode for agent configuration is replaced specifically by the Codex overlay, not by executing poteto-mode or adopting its model defaults.
+Read applicable principles and playbooks in full.
+Cursor's built-in create-skill maps to the host skill-creator; other runtime
+features require capability checks. Bundling automation source
+does not create an automation or install runtime dependencies.

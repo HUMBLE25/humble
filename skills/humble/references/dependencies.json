@@ -1,0 +1,741 @@
+{
+  "format": 1,
+  "entries": [
+    {
+      "name": "architect",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/architect/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/architect/ORIGINAL.md",
+      "description": "Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for /architect, 'architect this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape.",
+      "entrypoint": "architect"
+    },
+    {
+      "name": "arena",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/arena/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/arena/ORIGINAL.md",
+      "description": "Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Use for /arena, 'arena this', 'throw it in the arena', or when one attempt at a non-trivial artifact would lock in the wrong shape.",
+      "entrypoint": "arena"
+    },
+    {
+      "name": "automate-me",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/automate-me/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/automate-me/ORIGINAL.md",
+      "description": "Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via create-skill + unslop, optionally pulling fresh evidence from recent transcripts.",
+      "entrypoint": "automate-me"
+    },
+    {
+      "name": "benchmark-checklist",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/benchmark-checklist/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/benchmark-checklist/ORIGINAL.md",
+      "description": "Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it. Use when you run a benchmark or report a speedup or regression you measured.",
+      "entrypoint": "benchmark-checklist"
+    },
+    {
+      "name": "blast-radius",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/blast-radius/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/blast-radius/ORIGINAL.md",
+      "description": "Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you don't trust.",
+      "entrypoint": "blast-radius"
+    },
+    {
+      "name": "bro",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/bro/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/bro/ORIGINAL.md",
+      "description": "Restate the last message in plain human language, with no jargon.",
+      "entrypoint": "bro"
+    },
+    {
+      "name": "control-cli",
+      "namespace": "cursor-team-kit",
+      "source": "pstack",
+      "original_path": "cursor-team-kit/skills/control-cli/SKILL.md",
+      "path": "vendor/pstack/cursor-team-kit/skills/control-cli/ORIGINAL.md",
+      "description": "Build or adapt a local harness to drive, inspect, and profile an interactive CLI or TUI without external services. Use for CLI UX checks, startup regressions, memory leaks, hangs, prompt flows, or terminal demos.",
+      "entrypoint": "control-cli"
+    },
+    {
+      "name": "control-ui",
+      "namespace": "cursor-team-kit",
+      "source": "pstack",
+      "original_path": "cursor-team-kit/skills/control-ui/SKILL.md",
+      "path": "vendor/pstack/cursor-team-kit/skills/control-ui/ORIGINAL.md",
+      "description": "Build or adapt a local browser/CDP harness to drive and inspect a web, IDE, or Electron UI. Use for local UI verification, screenshots, accessibility snapshots, perf profiles, visual diffs, or reproducing UI bugs.",
+      "entrypoint": "control-ui"
+    },
+    {
+      "name": "correct",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/correct/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/correct/ORIGINAL.md",
+      "description": "Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake. Repeat this each time the operator corrects you. Use for /correct.",
+      "entrypoint": "correct"
+    },
+    {
+      "name": "create-formal-verification-skill",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/create-formal-verification-skill/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/create-formal-verification-skill/ORIGINAL.md",
+      "description": "Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with whichever verification tool fits. Use for /create-formal-verification-skill, \"model-check this race\", \"prove this invariant\", or when concurrency, retries, state machines, parsers, or unsafe code need more than tests.",
+      "entrypoint": "create-formal-verification-skill"
+    },
+    {
+      "name": "create-verification-skill",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/create-verification-skill/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/create-verification-skill/ORIGINAL.md",
+      "description": "Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. Use for /create-verification-skill, \"make a control skill for this repo\", or when a project has no scripted way to prove UI/CLI/service behavior.",
+      "entrypoint": "create-verification-skill"
+    },
+    {
+      "name": "cursor-sdk",
+      "namespace": "cursor-sdk",
+      "source": "pstack",
+      "original_path": "cursor-sdk/skills/cursor-sdk/SKILL.md",
+      "path": "vendor/pstack/cursor-sdk/skills/cursor-sdk/ORIGINAL.md",
+      "description": "Guide users building apps, scripts, CI pipelines, or automations on top of the Cursor TypeScript SDK (`@cursor/sdk`). Use this skill whenever the user mentions integrating, installing, or writing code against the Cursor SDK; whenever they say `Agent.create`, `Agent.prompt`, `Agent.resume`, `agent.send`, `run.stream`, `CursorAgentError`, or `@cursor/sdk`; whenever they ask to run Cursor agents programmatically from a script, CI/CD pipeline, GitHub Action, backend service, or any other code that isn't the Cursor IDE itself; and whenever they want to pick between local and cloud runtime, configure MCP servers for an SDK agent, or handle streaming, cancellation, or errors from an SDK agent. Also trigger when a user is wiring Cursor into an automation, writing a bot that runs Cursor, or porting REST `/v1/agents` calls to the SDK, even if they don't explicitly name the package. Use this eagerly rather than answering from memory; the SDK surface evolves and this skill plus its references are the source of truth for the external package.",
+      "entrypoint": "cursor-sdk"
+    },
+    {
+      "name": "deslop",
+      "namespace": "cursor-team-kit",
+      "source": "pstack",
+      "original_path": "cursor-team-kit/skills/deslop/SKILL.md",
+      "path": "vendor/pstack/cursor-team-kit/skills/deslop/ORIGINAL.md",
+      "description": "Remove AI-generated code slop and clean up code style",
+      "entrypoint": "deslop"
+    },
+    {
+      "name": "figure-it-out",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/figure-it-out/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/figure-it-out/ORIGINAL.md",
+      "description": "Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scales rigor to the task, runs a hypothesis loop, and logs decisions. Use for /figure-it-out or 'figure it out'.",
+      "entrypoint": "figure-it-out"
+    },
+    {
+      "name": "how",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/how/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/how/ORIGINAL.md",
+      "description": "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation.",
+      "entrypoint": "how"
+    },
+    {
+      "name": "computer-use-no-limit",
+      "namespace": "personal",
+      "source": "personal",
+      "original_path": "computer-use-no-limit/SKILL.md",
+      "path": "vendor/personal/computer-use-no-limit/ORIGINAL.md",
+      "description": "Control Windows apps with personal computer-use guidance.",
+      "entrypoint": "humble-computer-use"
+    },
+    {
+      "name": "in-your-own-words",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/in-your-own-words/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/in-your-own-words/ORIGINAL.md",
+      "description": "Restate in your own words what you think the user's goals are and what problem they're trying to solve. Use for /in-your-own-words.",
+      "entrypoint": "in-your-own-words"
+    },
+    {
+      "name": "interrogate",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/interrogate/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/interrogate/ORIGINAL.md",
+      "description": "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Adversaries try to break a change or design, and only findings proven by a run survive.",
+      "entrypoint": "interrogate"
+    },
+    {
+      "name": "ketchup",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/ketchup/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/ketchup/ORIGINAL.md",
+      "description": "Catch the user up on what changed in this chat since their last message, in plain words and small visuals. List every item waiting on them with what they need to decide it from the reply alone. Use for /ketchup.",
+      "entrypoint": "ketchup"
+    },
+    {
+      "name": "ketchup-video",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/ketchup-video/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/ketchup-video/ORIGINAL.md",
+      "description": "Catch the user up like /ketchup, with a short subtitled video of slides for what happened and the waiting calls as text under it. Use for /ketchup-video.",
+      "entrypoint": "ketchup-video"
+    },
+    {
+      "name": "maintain-formal-verification-skill",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/maintain-formal-verification-skill/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/maintain-formal-verification-skill/ORIGINAL.md",
+      "description": "Bring a project's formal verification back in line with the code after the code changes: find the commits that touched verified code, update the model, harness, or properties to describe the code as it is now, rerun, and say whether each failure is drift in the verification or a bug in the code. Use for /maintain-formal-verification-skill, \"is the model still true to the code\", or after merges and refactors that touched verified code without rechecking it.",
+      "entrypoint": "maintain-formal-verification-skill"
+    },
+    {
+      "name": "maintain-verification-skill",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/maintain-verification-skill/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/maintain-verification-skill/ORIGINAL.md",
+      "description": "Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of proven corrections. Use for /maintain-verification-skill or \"audit the verify skill\".",
+      "entrypoint": "maintain-verification-skill"
+    },
+    {
+      "name": "make-bot-ui",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/make-bot-ui/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/make-bot-ui/ORIGINAL.md",
+      "description": "Use when building a custom UI (page, dashboard, buttons) that should wake a Grok Bot over a webhook, when the user must provide a webhook sender key, or when exposing that UI on Tailscale.",
+      "entrypoint": "make-bot-ui"
+    },
+    {
+      "name": "code-review",
+      "namespace": "matt",
+      "source": "matt",
+      "original_path": "skills/engineering/code-review/SKILL.md",
+      "path": "vendor/matt/skills/engineering/code-review/ORIGINAL.md",
+      "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\".",
+      "entrypoint": "matt-code-review"
+    },
+    {
+      "name": "codebase-design",
+      "namespace": "matt",
+      "source": "matt",
+      "original_path": "skills/engineering/codebase-design/SKILL.md",
+      "path": "vendor/matt/skills/engineering/codebase-design/ORIGINAL.md",
+      "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+      "entrypoint": "matt-codebase-design"
+    },
+    {
+      "name": "diagnosing-bugs",
+      "namespace": "matt",
+      "source": "matt",
+      "original_path": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "path": "vendor/matt/skills/engineering/diagnosing-bugs/ORIGINAL.md",
+      "description": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
+      "entrypoint": "matt-diagnosing-bugs"
+    },
+    {
+      "name": "domain-modeling",
+      "namespace": "matt",
+      "source": "matt",
+      "original_path": "skills/engineering/domain-modeling/SKILL.md",
+      "path": "vendor/matt/skills/engineering/domain-modeling/ORIGINAL.md",
+      "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.",
+      "entrypoint": "matt-domain-modeling"
+    },
+    {
+      "name": "grill-with-docs",
+      "namespace": "matt",
+      "source": "matt",
+      "original_path": "skills/engineering/grill-with-docs/SKILL.md",
+      "path": "vendor/matt/skills/engineering/grill-with-docs/ORIGINAL.md",
+      "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
+      "entrypoint": "matt-grill-with-docs"
+    },
+    {
+      "name": "grilling",
+      "namespace": "matt",
+      "source": "matt",
+      "original_path": "skills/productivity/grilling/SKILL.md",
+      "path": "vendor/matt/skills/productivity/grilling/ORIGINAL.md",
+      "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+      "entrypoint": "matt-grilling"
+    },
+    {
+      "name": "implement",
+      "namespace": "matt",
+      "source": "matt",
+      "original_path": "skills/engineering/implement/SKILL.md",
+      "path": "vendor/matt/skills/engineering/implement/ORIGINAL.md",
+      "description": "Implement a piece of work based on a spec or set of tickets.",
+      "entrypoint": "matt-implement"
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "namespace": "matt",
+      "source": "matt",
+      "original_path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "path": "vendor/matt/skills/engineering/improve-codebase-architecture/ORIGINAL.md",
+      "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
+      "entrypoint": "matt-improve-codebase-architecture"
+    },
+    {
+      "name": "tdd",
+      "namespace": "matt",
+      "source": "matt",
+      "original_path": "skills/engineering/tdd/SKILL.md",
+      "path": "vendor/matt/skills/engineering/tdd/ORIGINAL.md",
+      "description": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
+      "entrypoint": "matt-tdd"
+    },
+    {
+      "name": "to-spec",
+      "namespace": "matt",
+      "source": "matt",
+      "original_path": "skills/engineering/to-spec/SKILL.md",
+      "path": "vendor/matt/skills/engineering/to-spec/ORIGINAL.md",
+      "description": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
+      "entrypoint": "matt-to-spec"
+    },
+    {
+      "name": "to-tickets",
+      "namespace": "matt",
+      "source": "matt",
+      "original_path": "skills/engineering/to-tickets/SKILL.md",
+      "path": "vendor/matt/skills/engineering/to-tickets/ORIGINAL.md",
+      "description": "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).",
+      "entrypoint": "matt-to-tickets"
+    },
+    {
+      "name": "no-comments",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/no-comments/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/no-comments/ORIGINAL.md",
+      "description": "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints.",
+      "entrypoint": "no-comments"
+    },
+    {
+      "name": "orchestrate",
+      "namespace": "orchestrate",
+      "source": "pstack",
+      "original_path": "orchestrate/skills/orchestrate/SKILL.md",
+      "path": "vendor/pstack/orchestrate/skills/orchestrate/ORIGINAL.md",
+      "description": "Use only when the user explicitly types `/orchestrate <goal>` to decompose a large task, spawn a tree of parallel cloud-agent workers/subplanners/verifiers via the Cursor SDK, and collect structured handoffs; do not invoke autonomously.",
+      "entrypoint": "orchestrate"
+    },
+    {
+      "name": "poteto-help",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/poteto-help/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/poteto-help/ORIGINAL.md",
+      "description": "Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task. Type /poteto-help with a question.",
+      "entrypoint": "poteto-help"
+    },
+    {
+      "name": "poteto-mode",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/poteto-mode/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/poteto-mode/ORIGINAL.md",
+      "description": "poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, /poteto-mode, or requests to work in this style.",
+      "entrypoint": "poteto-mode"
+    },
+    {
+      "name": "principle-attack-the-premise",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-attack-the-premise/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-attack-the-premise/ORIGINAL.md",
+      "description": "Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it.",
+      "entrypoint": "principle-attack-the-premise"
+    },
+    {
+      "name": "principle-boundary-discipline",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-boundary-discipline/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-boundary-discipline/ORIGINAL.md",
+      "description": "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions.",
+      "entrypoint": "principle-boundary-discipline"
+    },
+    {
+      "name": "principle-build-the-lever",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-build-the-lever/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-build-the-lever/ORIGINAL.md",
+      "description": "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun.",
+      "entrypoint": "principle-build-the-lever"
+    },
+    {
+      "name": "principle-encode-lessons-in-structure",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-encode-lessons-in-structure/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-encode-lessons-in-structure/ORIGINAL.md",
+      "description": "Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text.",
+      "entrypoint": "principle-encode-lessons-in-structure"
+    },
+    {
+      "name": "principle-exhaust-the-design-space",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-exhaust-the-design-space/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-exhaust-the-design-space/ORIGINAL.md",
+      "description": "Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing.",
+      "entrypoint": "principle-exhaust-the-design-space"
+    },
+    {
+      "name": "principle-experience-first",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-experience-first/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-experience-first/ORIGINAL.md",
+      "description": "Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones.",
+      "entrypoint": "principle-experience-first"
+    },
+    {
+      "name": "principle-explain-the-number",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-explain-the-number/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-explain-the-number/ORIGINAL.md",
+      "description": "Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think.",
+      "entrypoint": "principle-explain-the-number"
+    },
+    {
+      "name": "principle-fix-root-causes",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-fix-root-causes/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-fix-root-causes/ORIGINAL.md",
+      "description": "Apply when debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.",
+      "entrypoint": "principle-fix-root-causes"
+    },
+    {
+      "name": "principle-foundational-thinking",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-foundational-thinking/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-foundational-thinking/ORIGINAL.md",
+      "description": "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious.",
+      "entrypoint": "principle-foundational-thinking"
+    },
+    {
+      "name": "principle-guard-the-context-window",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-guard-the-context-window/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-guard-the-context-window/ORIGINAL.md",
+      "description": "Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads.",
+      "entrypoint": "principle-guard-the-context-window"
+    },
+    {
+      "name": "principle-laziness-protocol",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-laziness-protocol/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-laziness-protocol/ORIGINAL.md",
+      "description": "Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem.",
+      "entrypoint": "principle-laziness-protocol"
+    },
+    {
+      "name": "principle-make-operations-idempotent",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-make-operations-idempotent/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-make-operations-idempotent/ORIGINAL.md",
+      "description": "Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. Converge to the same end state regardless of partial prior runs.",
+      "entrypoint": "principle-make-operations-idempotent"
+    },
+    {
+      "name": "principle-migrate-callers-then-delete-legacy-apis",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/ORIGINAL.md",
+      "description": "Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave instead of preserving compatibility layers.",
+      "entrypoint": "principle-migrate-callers-then-delete-legacy-apis"
+    },
+    {
+      "name": "principle-minimize-reader-load",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-minimize-reader-load/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-minimize-reader-load/ORIGINAL.md",
+      "description": "Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope.",
+      "entrypoint": "principle-minimize-reader-load"
+    },
+    {
+      "name": "principle-model-the-domain",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-model-the-domain/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-model-the-domain/ORIGINAL.md",
+      "description": "Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files.",
+      "entrypoint": "principle-model-the-domain"
+    },
+    {
+      "name": "principle-never-block-on-the-human",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-never-block-on-the-human/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-never-block-on-the-human/ORIGINAL.md",
+      "description": "Apply when tempted to ask 'should I do X?' on reversible work.",
+      "entrypoint": "principle-never-block-on-the-human"
+    },
+    {
+      "name": "principle-outcome-oriented-execution",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-outcome-oriented-execution/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-outcome-oriented-execution/ORIGINAL.md",
+      "description": "Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.",
+      "entrypoint": "principle-outcome-oriented-execution"
+    },
+    {
+      "name": "principle-prove-it-works",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-prove-it-works/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-prove-it-works/ORIGINAL.md",
+      "description": "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'",
+      "entrypoint": "principle-prove-it-works"
+    },
+    {
+      "name": "principle-redesign-from-first-principles",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-redesign-from-first-principles/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-redesign-from-first-principles/ORIGINAL.md",
+      "description": "Apply when integrating a new requirement into an existing design.",
+      "entrypoint": "principle-redesign-from-first-principles"
+    },
+    {
+      "name": "principle-separate-before-serializing-shared-state",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-separate-before-serializing-shared-state/ORIGINAL.md",
+      "description": "Apply when concurrent actors might write to the same file, branch, key, or state object. Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant.",
+      "entrypoint": "principle-separate-before-serializing-shared-state"
+    },
+    {
+      "name": "principle-sequence-verifiable-units",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-sequence-verifiable-units/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-sequence-verifiable-units/ORIGINAL.md",
+      "description": "Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer.",
+      "entrypoint": "principle-sequence-verifiable-units"
+    },
+    {
+      "name": "principle-subtract-before-you-add",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-subtract-before-you-add/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-subtract-before-you-add/ORIGINAL.md",
+      "description": "Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub references first, then build on the simpler base.",
+      "entrypoint": "principle-subtract-before-you-add"
+    },
+    {
+      "name": "principle-test-behavior-not-implementation",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-test-behavior-not-implementation/ORIGINAL.md",
+      "description": "Apply when you write, change, or keep a test. Assert what the code's users can observe, so that the test fails when that behavior breaks and keeps passing when only the internals change.",
+      "entrypoint": "principle-test-behavior-not-implementation"
+    },
+    {
+      "name": "principle-type-system-discipline",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/principle-type-system-discipline/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/principle-type-system-discipline/ORIGINAL.md",
+      "description": "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas.",
+      "entrypoint": "principle-type-system-discipline"
+    },
+    {
+      "name": "tdd",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/tdd/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/tdd/ORIGINAL.md",
+      "description": "Use only when the user explicitly asks for TDD, a failing test, or a regression test, OR when the bug has an obvious cheap local test target. Skip when the test path is unclear, expensive, integration-heavy, or not requested.",
+      "entrypoint": "pstack-tdd"
+    },
+    {
+      "name": "recall",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/recall/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/recall/ORIGINAL.md",
+      "description": "Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work.",
+      "entrypoint": "recall"
+    },
+    {
+      "name": "reflect",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/reflect/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/reflect/ORIGINAL.md",
+      "description": "Spawn three parallel review subagents over the active transcript, surface learnings, and route each to a concrete edit on an existing skill. Use when the user says reflect.",
+      "entrypoint": "reflect"
+    },
+    {
+      "name": "reproduce-and-fix-issues",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/automations/benny/skills/reproduce-and-fix-issues/SKILL.md",
+      "path": "vendor/pstack/pstack/automations/benny/skills/reproduce-and-fix-issues/ORIGINAL.md",
+      "description": "Reproduce triaged Slack bugs through a configured app-control adapter, verify existing fixes, and open a bounded draft pull request only after before-and-after proof. Use only from the configured Benny repro automation.",
+      "entrypoint": "reproduce-and-fix-issues"
+    },
+    {
+      "name": "setup-benny",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/automations/benny/skills/setup-benny/SKILL.md",
+      "path": "vendor/pstack/pstack/automations/benny/skills/setup-benny/ORIGINAL.md",
+      "description": "Configure Benny and prepare its triage and repro automations. Use when installing Benny or changing its Slack, tracker, repository, routing, control, model, or budget settings.",
+      "entrypoint": "setup-benny"
+    },
+    {
+      "name": "setup-pstack",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/setup-pstack/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/setup-pstack/ORIGINAL.md",
+      "description": "Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-pstack, \"configure pstack models\", \"pstack budget\", or changing pstack's model choices.",
+      "entrypoint": "setup-pstack"
+    },
+    {
+      "name": "sharpen",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/sharpen/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/sharpen/ORIGINAL.md",
+      "description": "Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen.",
+      "entrypoint": "sharpen"
+    },
+    {
+      "name": "show-me-your-work",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/show-me-your-work/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/show-me-your-work/ORIGINAL.md",
+      "description": "Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). Local by default; commit it when a reviewer needs the trail to trust the result. Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away.",
+      "entrypoint": "show-me-your-work"
+    },
+    {
+      "name": "statechart",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/statechart/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/statechart/ORIGINAL.md",
+      "description": "Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /statechart, or to show a bug as a path through states.",
+      "entrypoint": "statechart"
+    },
+    {
+      "name": "verification-before-completion",
+      "namespace": "superpowers",
+      "source": "superpowers",
+      "original_path": "skills/verification-before-completion/SKILL.md",
+      "path": "vendor/superpowers/skills/verification-before-completion/ORIGINAL.md",
+      "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+      "entrypoint": "superpowers-verification-before-completion"
+    },
+    {
+      "name": "writing-plans",
+      "namespace": "superpowers",
+      "source": "superpowers",
+      "original_path": "skills/writing-plans/SKILL.md",
+      "path": "vendor/superpowers/skills/writing-plans/ORIGINAL.md",
+      "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
+      "entrypoint": "superpowers-writing-plans"
+    },
+    {
+      "name": "swarm",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/swarm/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/swarm/ORIGINAL.md",
+      "description": "Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration.",
+      "entrypoint": "swarm"
+    },
+    {
+      "name": "teach",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/teach/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/teach/ORIGINAL.md",
+      "description": "Explain a body of work plainly so a person actually understands it. Runs the `how` and `why` skills and weaves what they find into one clear explanation. Use for 'teach me this', 'help me really understand X', 'explain this change or subsystem to me'.",
+      "entrypoint": "teach"
+    },
+    {
+      "name": "technical-writing",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/technical-writing/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/technical-writing/ORIGINAL.md",
+      "description": "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages.",
+      "entrypoint": "technical-writing"
+    },
+    {
+      "name": "triage-issue-reports",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/automations/benny/skills/triage-issue-reports/SKILL.md",
+      "path": "vendor/pstack/pstack/automations/benny/skills/triage-issue-reports/ORIGINAL.md",
+      "description": "Triage Slack issue reports with one thread-only verdict, evidence review, cause-aware routing, tracker dedupe, and fail-closed ticket creation. Use only from the configured Benny triage automation.",
+      "entrypoint": "triage-issue-reports"
+    },
+    {
+      "name": "typescript-best-practices",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/typescript-best-practices/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/typescript-best-practices/ORIGINAL.md",
+      "description": "TypeScript best practices. Use when reading or editing any .ts or .tsx file.",
+      "entrypoint": "typescript-best-practices"
+    },
+    {
+      "name": "unslop",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/unslop/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/unslop/ORIGINAL.md",
+      "description": "Cut AI tells from any writing.",
+      "entrypoint": "unslop"
+    },
+    {
+      "name": "why",
+      "namespace": "pstack",
+      "source": "pstack",
+      "original_path": "pstack/skills/why/SKILL.md",
+      "path": "vendor/pstack/pstack/skills/why/ORIGINAL.md",
+      "description": "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Discovers available MCPs and queries each evidence category (source control, issue tracker, long-form docs, real-time chat, infrastructure observability, error tracking, product analytics warehouse) in parallel, then returns a cited read on decisions and tradeoffs. Use how for runtime behavior.",
+      "entrypoint": "why"
+    }
+  ],
+  "resolution": "Resolve names within the originating namespace first; pstack falls back to cursor-team-kit, orchestrate, cursor-sdk. SKILL.md filenames map to ORIGINAL.md.",
+  "host_adaptations": [
+    "create-skill -> host skill-creator",
+    "Cursor Task -> supported Codex delegation",
+    "setup-pstack -> references/setup-codex.md",
+    "/loop and automations -> capability-checked Codex scheduling",
+    "Cursor transcripts -> scoped host chat access"
+  ],
+  "external_runtime": [
+    "Git/gh or Origin and repository authentication",
+    "Node/Bun and per-script locked dependencies",
+    "Cursor SDK/API authentication for original cloud runner",
+    "browser/CDP/PTY drivers",
+    "Java/TLC for statechart",
+    "personal Windows runtime/elevated helper"
+  ]
+}

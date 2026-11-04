@@ -23,7 +23,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $sourceRoot 'skills/humble/SKILL.md'
 if (@(Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'agents') -File -Filter 'humble-*.toml').Count -ne 4) {
     throw 'Expected four Humble agent roles.'
 }
-foreach ($skill in (Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'skills') -Directory -Filter 'humble')) {
+foreach ($skill in (Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'skills') -Directory)) {
     if (-not (Test-Path -LiteralPath (Join-Path $skill.FullName 'SKILL.md') -PathType Leaf)) {
         throw "Skill entry point missing: $($skill.FullName)"
     }
