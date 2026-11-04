@@ -24,6 +24,15 @@ There are 58 pstack leaf skills, including **24 principles**, and three Benny au
 
 ## Limits
 
-This run did not install to the real user home, commit or push, or test the authenticated private GitHub installation. The coordinating session owns those actions and should append its observed evidence separately. No Cursor cloud job, recurring automation, live UI, elevated helper, Java/TLC verification, external publication, model dispatch, independent multi-model fan-out or full task pipeline was exercised. Complete instructional dependency coverage does not demonstrate execution parity across hosts. Scripts are bundled but not executed by installation.
+No Cursor cloud job, recurring automation, live UI, elevated helper, Java/TLC verification, external publication, model dispatch, independent multi-model fan-out or full task pipeline was exercised. Complete instructional dependency coverage does not demonstrate execution parity across hosts. Scripts are bundled but not executed by installation.
 
 The previous report's personal-install evidence concerned the older single-entry Humble package and is superseded by this pack's checks. The report under historical/ concerns the retired gaba-* collection.
+
+
+## Authenticated personal installation (2026-11-04)
+
+The coordinating session pushed revision `62481fd` to `HUMBLE25/humble` and confirmed that the repository remained private. It then ran `npx --yes skills@1.7.6 add HUMBLE25/humble --skill '*' -a codex -g -y --copy --json` with telemetry disabled. The authenticated GitHub installation exited 0.
+
+All 81 skills were installed under the user's `.agents/skills`, including 24 principle skills. Comparison of 878 installed source files passed: vendor bytes matched exactly; authored text matched allowing Git checkout line-ending normalization. `npx --yes skills@1.7.6 list -g -a codex --json` exited 0 and reported all 81 entries as tracked from `HUMBLE25/humble`, including `poteto-mode`, `how` and `why`.
+
+After confirming the old installation had no user edits, the previous `.codex/skills/humble` and four optional role TOMLs were moved to a timestamped personal backup. No unrelated skills were removed. The execution limitations above still apply; successful installation is not evidence of a live end-to-end workflow run.
