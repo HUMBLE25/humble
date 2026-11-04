@@ -1,4 +1,8 @@
-# Workflow validation — 2026-11-04
+# Workflow and installer validation report
+
+Validation date: 2026-11-04 (Asia/Seoul). Validated implementation: `33fb344`.
+
+This report records the checks performed on the router, bundled workflows, and installer, their results, and remaining gaps. It is not an executable skill or proof that later revisions pass. After a new validation run, record its date, revision, evidence, and outcome; Git history preserves earlier reports.
 
 Scope: nine bundled skills, four Codex agent definitions, and personal installer. This is instruction and installation validation, not product E2E or a model benchmark.
 

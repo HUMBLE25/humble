@@ -32,6 +32,8 @@ See [model policy](skills/gaba-router/references/model-policy.md), [verification
 
 ## Validation scenarios
 
+The [workflow and installer validation report](validation/workflow-and-installer-validation.md) records completed checks, their date and revision, and untested behavior. Files in `validation/` are evidence reports; executable workflows live under `skills/`.
+
 Exercise these with route-only requests and realistic existing artifacts; inspect the selected skill and rationale rather than matching wording:
 
 | Input state | Expected behavior |
