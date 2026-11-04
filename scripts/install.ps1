@@ -17,7 +17,13 @@ if (-not $DestinationRoot) {
 }
 $targetRoot = [IO.Path]::GetFullPath($DestinationRoot)
 $files = @()
-foreach ($skill in (Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'skills') -Directory -Filter 'gaba-*')) {
+if (-not (Test-Path -LiteralPath (Join-Path $sourceRoot 'skills/humble/SKILL.md') -PathType Leaf)) {
+    throw 'Humble skill entry point missing.'
+}
+if (@(Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'agents') -File -Filter 'humble-*.toml').Count -ne 4) {
+    throw 'Expected four Humble agent roles.'
+}
+foreach ($skill in (Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'skills') -Directory -Filter 'humble')) {
     if (-not (Test-Path -LiteralPath (Join-Path $skill.FullName 'SKILL.md') -PathType Leaf)) {
         throw "Skill entry point missing: $($skill.FullName)"
     }
@@ -26,7 +32,7 @@ foreach ($skill in (Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'skills') 
         $files += @{ Source = $file.FullName; Destination = (Join-Path $targetRoot $relative) }
     }
 }
-foreach ($file in (Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'agents') -File -Filter 'gaba-*.toml')) {
+foreach ($file in (Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'agents') -File -Filter 'humble-*.toml')) {
     $files += @{ Source = $file.FullName; Destination = (Join-Path $targetRoot ('agents\' + $file.Name)) }
 }
 if (-not $files.Count) { throw 'No installable files found.' }

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Humble"
+  short_description: "Personal router over original workflow sources"
+  default_prompt: "Use $humble to choose and run the next workflow for this task."
+policy:
+  allow_implicit_invocation: false

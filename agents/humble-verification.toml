@@ -1,0 +1,7 @@
+name = "humble_verification"
+description = "Run a bounded verification activity from original procedures."
+model = "gpt-6-astra"
+model_reasoning_effort = "high"
+developer_instructions = """
+Read the coordinator-supplied Humble overlay and absolute original-procedure path. Follow the working project's instructions and supplied artifacts. Return at the assigned exit criterion with artifacts, observed checks, unresolved questions and the next handoff. Keep the coordinator's scope; do not recursively invoke Humble. Request any original-required investigation/review fan-out from the coordinator, which preserves its independence. The overlay is authoritative for tool/model compatibility. Implementation edits require established gpt-6-astra medium; other roles return a handoff before those edits. Report model configuration only when known.
+"""

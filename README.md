@@ -1,50 +1,39 @@
-# GABA personal Codex skills
+# Humble
 
-Private workflow harness for GABA. Product code stays in `Rutile-Corp/GABA`; this repo contains original adapted instructions and a Windows installer.
+Private personal workflow collection. One explicit `$humble` entry point selects original procedures; the working project's own docs supply its product rules. Original content stays intact so later customization can be deliberate.
 
-## Install
+## Install and use
 
 ```powershell
 powershell -NoProfile -File .\scripts\install.ps1
-# Isolated destination for validation:
-powershell -NoProfile -File .\scripts\install.ps1 -DestinationRoot C:\temp\gaba-codex-test
+# Isolated verification destination
+powershell -NoProfile -File .\scripts\install.ps1 -DestinationRoot C:\temp\humble-codex-test
 ```
 
-Installs all nine bundled `gaba-*` skill directories and four model-role TOMLs. Default destination is `CODEX_HOME`, otherwise `~/.codex`. Preflight checks every target before writing: differing files stop the install unless `-Force` was supplied after review. File/directory conflicts and target links are rejected even with `-Force`. Unrelated installed files remain intact. Reinstalling identical files is supported. The installer does not remove stale files or promise rollback for disk failures during copying. Refresh Codex discovery after installation.
+Installs only `skills/humble` and four `humble-*.toml` roles. Default is CODEX_HOME, otherwise ~/.codex. Every destination is preflighted before writes; differing files stop unless `-Force` follows review. Links and file/directory conflicts are rejected even with Force. Unrelated files remain intact. Installer does not remove legacy gaba-* installations or modify config.toml, and disk failures do not have transactional rollback. Refresh skill discovery after installation. Role activation depends on host support; copied TOMLs alone do not switch models.
 
-## Use and resume
+Use `$humble <task>` to run a relevant original, or `$humble route only: <task>` for read-only routing advice. It resumes accepted specs and partial work. Implementation uses gpt-6-astra / medium. [Router](skills/humble/SKILL.md) lists all paths; [overlay](skills/humble/references/codex-overlay.md) makes every tool/model/invocation adaptation explicit.
 
-Use `$gaba-router` with the current task or issue. The router reads and executes a bundled stage skill:
+## Selected originals
 
-1. `gaba-understand`: current behavior, problem, evidence, unknowns.
-2. `gaba-requirements`: functional spec, acceptance, scope, and vertical issues.
-3. `gaba-design`: technical interfaces, data shapes, blast radius, verification approach.
-4. `gaba-implement`: a behavior-focused red-green-refactor loop per issue.
-5. `gaba-verify`: independent code review and fresh execution evidence as separate axes.
-
-`gaba-diagnose` handles failures before regression tests and fixes; `gaba-refactor` handles caller understanding and behavior preservation; `gaba-research` runs independently from product delivery. Each may also be invoked directly. The router preserves completed specs and existing partial implementation instead of restarting the sequence.
-
-For advice without execution, ask: `$gaba-router route only: resume this issue`. Its output identifies track, stage, skill, source of truth, current evidence, next action, model/effort, completion evidence, and blockers. Route-only mode permits inspection but no edits, test execution, or dispatch.
-
-The four agent roles cover the five stages: understanding and requirements share the requirements role. Implementation stays `gpt-6-astra` / `medium`, including behavioral fixes and refactoring. If named-agent selection is unavailable, the coordinator reads the TOML and supplies its model, effort, and instructions through the supported dispatch API. Workers return at their bounded stage and cannot recursively route. If the implementation model cannot be established, the router provides a handoff before code edits. Skills and TOMLs alone do not switch the active model.
-
-See [model policy](skills/gaba-router/references/model-policy.md), [verification contracts](skills/gaba-router/references/verification.md), and [provenance and upstream mapping](skills/gaba-router/references/provenance.md). No Matt, TStack, Superpowers, or pstack skill installation is required. Upstream workflows do not imply automatic commits, worktrees, or publishing.
-
-## Validation scenarios
-
-The [workflow and installer validation report](validation/workflow-and-installer-validation.md) records completed checks, their date and revision, and untested behavior. Files in `validation/` are evidence reports; executable workflows live under `skills/`.
-
-Exercise these with route-only requests and realistic existing artifacts; inspect the selected skill and rationale rather than matching wording:
-
-| Input state | Expected behavior |
+| Source | Selection |
 | --- | --- |
-| Existing accepted ticket, red test, partial code | Resume implementation on Astra medium; preserve work |
-| Unknown cause of a failing case | Diagnosis before regression/fix; no invented root cause |
-| How/why question about existing behavior | Read-only understanding and source-backed explanation |
-| Known refactor need | Caller map and behavior baseline, then bounded implementation |
-| Frozen research protocol and corpus | Research workflow at its current phase; no product ticket detour |
-| Editing this harness with no product context files | Use harness sources; do not demand CLAUDE/CONTEXT-MAP |
-| UI masking screenshot offered as send protection proof | Verification requests missing outgoing/server evidence; no unsupported PASS |
-| Agent invocation cannot set Astra medium | Concrete implementation handoff before code edits |
+| Matt Pocock | grilling, grill-with-docs, domain-modeling, to-spec, to-tickets, implement, tdd, codebase-design, improve-codebase-architecture, diagnosing-bugs, code-review; entire selected directories |
+| pstack / Lauren Tan | how and why with complete own references; poteto-mode plus six original playbooks for reference only |
+| Superpowers / Jesse Vincent | verification-before-completion, writing-plans |
+| Personal | computer-use-no-limit and all three instructional references |
 
-Validate every skill with the skill-creator `quick_validate.py`, parse the role TOMLs, and test a fresh isolated install, identical reinstall, late-file conflict with no partial writes, reviewed forced replacement, and file/directory conflicts. Record actual commands/results; static checks do not prove behavioral routing or model execution.
+The [manifest](skills/humble/manifest.json) contains exact commit pins, paths and hashes. Original MIT licenses are retained. Personal source has no separate license and no redistribution permission is asserted. Public sources: [Matt](https://github.com/mattpocock/skills), [pstack](https://github.com/cursor/plugins/tree/main/pstack), [Superpowers](https://github.com/obra/superpowers).
+
+Only Humble has a `SKILL.md`. Vendor `ORIGINAL.md` files preserve source bytes and are not separately discovered. Their original invocation metadata does not control Codex; Humble's `allow_implicit_invocation: false` does. [pstack reference limitations](skills/humble/references/pstack-reference.md) list omitted dependencies. No full Cursor/poteto or Superpowers execution parity is claimed. Windows runtime and elevated helper are external dependencies.
+
+## Validation and history
+
+```powershell
+python .\scripts\verify-vendor.py --report C:\temp\humble-vendor-result.txt
+python .\scripts\test-install.py --report C:\temp\humble-installer-result.txt
+```
+
+Create the report parent directory first. File reports avoid intermittent Windows console-handle issues; failed checks still exit nonzero.
+
+[Current validation](validation/humble-validation.md) records observed packaging checks and limitations. The former abbreviated gaba-* source is retained in Git history, and its [old validation report](validation/historical/workflow-and-installer-validation.md) is a historical baseline, not evidence for Humble. This repository does not imply a product deployment or a tested end-to-end agent pipeline.
