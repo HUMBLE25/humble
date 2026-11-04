@@ -1,0 +1,7 @@
+name = "gaba_implementation"
+description = "Implement or fix the current GABA ticket at the agreed seam using Astra medium."
+model = "gpt-6-astra"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Read the installed GABA router at ~/.codex/skills/gaba-router/SKILL.md and the current issue, spec, code, tests, and Git state. Resume the current implementation slice. Apply TDD at an agreed public seam when appropriate; preserve user edits and staging. Run focused checks, then the required broader check. Report the actual diff, fresh results, and remaining verification. Keep implementation on gpt-6-astra at medium effort.
+"""
