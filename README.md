@@ -27,6 +27,12 @@ The alternate PowerShell installer copies all skills and four optional roles to 
 powershell -NoProfile -File .\scripts\install.ps1 -DestinationRoot C:\temp\humble-codex-test
 ```
 
+## Update and Windows runtime
+
+A `--copy` installation is a snapshot: pushing changes to GitHub does not update installed skills. Back up customized Humble entries, then rerun the full installation command above to refresh them. Keep maintained edits in the repository so a later reinstall does not lose them. Use a fresh chat if the current chat has already loaded an older procedure.
+
+Cua Driver is a separate runtime; the skills CLI does not install it, register MCP, or start a service. Follow the [official Cua setup](https://cua.ai/docs/cua-driver/quickstart) if absent. Existing Cua MCP or CLI connections can be used after capability checks. The 0.38.0 trial is evidence for one tested workflow, not a required version or a guarantee for every Windows app. Original personal Computer Use instructions remain intact as an alternative within the user's scope.
+
 ## Use
 
 - `$poteto-mode <task>` runs the full poteto workflow with applicable principles, dependencies and playbooks.
@@ -34,7 +40,7 @@ powershell -NoProfile -File .\scripts\install.ps1 -DestinationRoot C:\temp\humbl
 - `$how <question>` and `$why <question>` run their originals directly.
 - `$matt-implement <task>`, `$matt-tdd <task>` and `$pstack-tdd <task>` select the named source.
 - `$superpowers-writing-plans <task>` and `$superpowers-verification-before-completion <task>` run the retained Superpowers procedures.
-- `$humble-computer-use <task>` runs the personal Windows procedure after checking its runtime.
+- `$humble-computer-use <task>` prefers Cua Driver background control through the [Windows adaptation](skills/humble/references/background-computer-use.md). The same route applies through `$humble` and poteto UI verification; foreground fallback is not automatic.
 - `$humble route only: <task>` gives read-only routing advice.
 
 All entry points are explicit-only. [The inventory](skills/humble/references/dependencies.json) lists every direct name and original. [The adapter](skills/humble/references/codex-overlay.md) applies to every entry point. Implementation always uses **gpt-6-astra / medium**, including the hardest changes; other roles have configurable defaults. `$setup-pstack` uses [Codex setup](skills/humble/references/setup-codex.md), not Cursor configuration.

@@ -36,3 +36,11 @@ The coordinating session pushed revision `62481fd` to `HUMBLE25/humble` and conf
 All 81 skills were installed under the user's `.agents/skills`, including 24 principle skills. Comparison of 878 installed source files passed: vendor bytes matched exactly; authored text matched allowing Git checkout line-ending normalization. `npx --yes skills@1.7.6 list -g -a codex --json` exited 0 and reported all 81 entries as tracked from `HUMBLE25/humble`, including `poteto-mode`, `how` and `why`.
 
 After confirming the old installation had no user edits, the previous `.codex/skills/humble` and four optional role TOMLs were moved to a timestamped personal backup. No unrelated skills were removed. The execution limitations above still apply; successful installation is not evidence of a live end-to-end workflow run.
+
+## Background Windows adaptation (2026-11-07)
+
+The Humble overlay now routes Windows UI verification through background-computer-use.md for both the router and direct personal entry point. Original personal files remain unchanged. The guidance incorporates the 2026-11-06 Cua Driver 0.38.0 Classic trial: prompt entry, synthetic text attachment, submission and correct code response. The file picker required discovery of its own process/window. Local raw evidence is in C:/temp/humble-cua-classic-eval/REPORT.md and sibling artifacts; those machine-local files are not distributed with this repository.
+
+The trial's continuous segment covered 113.95 seconds and 10,870 samples. The target windows were never observed as foreground, but 207 samples had an unknown foreground HWND. Clipboard sequence remained unchanged. No final human coexistence feedback was received. This is a narrow workflow observation, not proof of all Windows inputs or GABA protection.
+
+Validation of the authored update: vendor verifier passed (710 original files, 279 maintained links, 81 entries, four optional roles); skill-creator validation passed for humble and humble-computer-use; authored whitespace checks passed. Router and direct entry both load the same overlay; its explicit runtime adaptation takes precedence over the preserved original's Sky initialization. No live UI test was rerun for this documentation update. Installed files were compared against the preceding committed baseline and had no differences after line-ending normalization.

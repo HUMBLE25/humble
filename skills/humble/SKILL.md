@@ -26,7 +26,7 @@ Read [the Codex overlay](references/codex-overlay.md) before using a procedure. 
 | Reproduce and diagnose a failure or regression | [diagnosing-bugs](vendor/matt/skills/engineering/diagnosing-bugs/ORIGINAL.md) |
 | Review standards and spec separately | [code-review](vendor/matt/skills/engineering/code-review/ORIGINAL.md) |
 | Claim completion or passing checks | [verification-before-completion](vendor/superpowers/skills/verification-before-completion/ORIGINAL.md) |
-| Windows app automation | [personal computer-use-no-limit](vendor/personal/computer-use-no-limit/ORIGINAL.md), after the overlay's runtime check |
+| Windows app automation | [background Windows verification](references/background-computer-use.md), adapting [personal computer-use-no-limit](vendor/personal/computer-use-no-limit/ORIGINAL.md) |
 
 For independent research, preserve the user's research question and deliverable; use how/why only when they fit, otherwise ordinary research tools. This bundle does not invent a research protocol or force research into product tickets.
 
